@@ -16,7 +16,7 @@ import { YungdrungMark, SymbolMark } from '@/components/SymbolMarks';
 import KoraPhoto from '@/components/KoraPhoto';
 
 const COPYRIGHT_YEAR = 2026;
-const XHS_QR_IMAGE = '/images/kora/c0e32d478b49d2738aada117d4fd7588.jpg';
+const XHS_QR_IMAGE = 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/c0e32d478b49d2738aada117d4fd7588.jpg';
 const OPEN_XHS_CONTACT_EVENT = 'kora:open-xhs-contact';
 
 function openXhsContact() {
@@ -887,7 +887,7 @@ function SagaDawaMonthAnchor() {
           className="relative min-h-[420px] overflow-hidden rounded-lg border border-kora-gold/20 bg-kora-black shadow-[0_30px_90px_rgba(0,0,0,0.32)]"
         >
           <img
-            src="/images/kora/saga-dawa-month.png"
+            src="https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/saga-dawa-month.jpg"
             alt="萨嘎达瓦月期间，寺院中转经、供灯、布施与坛城沙画交织的仪式场景"
             className="absolute inset-0 h-full w-full object-cover"
             loading="lazy"
@@ -1015,22 +1015,22 @@ function SagaDawaMonthAnchor() {
 
 const ORIGIN_IMAGES: Record<string, { src: string; alt: string; label: string }> = {
   axis: {
-    src: '/images/kora/origin-bon-axis.png',
+    src: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/origin-bon-axis.jpg',
     alt: '远古苯教视野中的神山、石堆和经幡',
     label: '苯教 · འཛམ་གླིང་གི་སྲོག་ཤིང་',
   },
   wheel: {
-    src: '/images/kora/origin-dharma-wheel.png',
+    src: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/origin-dharma-wheel.jpg',
     alt: '寺院中僧人围绕转经筒顺时针而行',
     label: '佛教 · གཡས་སྐོར་',
   },
   duel: {
-    src: '/images/kora/origin-milarepa-contest.png',
+    src: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/origin-milarepa-contest.jpg',
     alt: '米拉日巴与苯教法师传说中对峙于神山两侧',
     label: '米拉日巴 · རྩོད་པ་',
   },
   pilgrims: {
-    src: '/images/kora/origin-saga-dawa-pilgrims.png',
+    src: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/origin-saga-dawa-pilgrims.jpg',
     alt: '萨嘎达瓦月清晨，朝圣者向冈仁波齐启程',
     label: '今天 · གནས་སྐོར་བ་',
   },
@@ -3214,7 +3214,7 @@ const ARTIFACTS = [
     limit: '淘宝 · 布达拉宫官方文创',
     story: '布达拉宫西藏手工藏香珐琅彩九宫八卦坛城线香香插、香座、香托盘，可作为家中焚香接灰的文化用品。',
     accent: '#C9A14A',
-    image: '/images/kora/藏香盘.jpg',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/藏香盘.jpg',
     imageAlt: '藏香盘商品图',
     action: '去淘宝查看 →',
     href: 'https://e.tb.cn/h.iyz5tFaHnMesmEu?tk=t6SG5L3BTjY',
@@ -3227,7 +3227,7 @@ const ARTIFACTS = [
     limit: '西宁 · 线下文创店铺',
     story: '甄选优质非遗藏纸，纸张厚实微涩，带有天然的古朴肌理感。提取藏族传统文化中的“吉祥八宝”、唐卡经典配色与祥云图腾，色彩浓郁复古。',
     accent: '#1E3A6B',
-    image: '/images/kora/藏纸信纸.jpg',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/藏纸信纸.jpg',
     imageAlt: '藏纸信纸商品图',
     action: '查看联系方式 →',
     onClickMessage: '打开小红书二维码查看联系方式。',
@@ -3240,7 +3240,7 @@ const ARTIFACTS = [
     limit: '淘宝 · 多年唐卡老店',
     story: '看客唐卡五部财神法眼手绘唐卡，矿物颜料手绘财神佛眼吊坠、车挂，适合作为随身或车内悬挂的唐卡小件。',
     accent: '#A8281D',
-    image: '/images/kora/唐卡.jpg',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/唐卡.jpg',
     imageAlt: '唐卡商品图',
     action: '去淘宝查看 →',
     href: 'https://e.tb.cn/h.iBpoua2foFuczef?tk=kRE35L3HdHl',
@@ -3253,7 +3253,7 @@ const ARTIFACTS = [
     limit: '小红书好店 · 柴门',
     story: '若你要问春风何时启程？\n“不急，我们等雪化了再赶路”。\n2026，蹄印为信，新春吉祥',
     accent: '#D97A3C',
-    image: '/images/kora/藏族日历.jpg',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/藏族日历.jpg',
     imageAlt: '藏族日历商品图',
     action: '去小红书查看 →',
     href: 'https://xhslink.com/m/5ADO28tvvZK',
@@ -3268,7 +3268,7 @@ const SECONDARY_OFFERINGS = [
     price: '29.9',
     limit: '一次性',
     story: '不是又一份冈仁波齐攻略。包含海拔节奏、撤退点全图、装备清单、纪录片延伸阅读与萨嘎达瓦窗口出发指引。',
-    image: '/images/kora/bardo-key-door.png',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/bardo-key-door.jpg',
     imageAlt: '廓拉手册与行前资料意象',
     action: '解锁手册 ¥29.9 →',
     onClickMessage: 'v1 · 支付通道开发中。可联系廓拉微信预订。',
@@ -3280,7 +3280,7 @@ const SECONDARY_OFFERINGS = [
     price: '29.9',
     limit: '提前 3 天',
     story: '由廓拉团队亲自做。30 分钟视频或微信，包含体能与健康风险评估、装备清单审查、出发月份建议和紧急方案讲解。',
-    image: '/images/kora/experience-trek.jpg',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/experience-trek.jpg',
     imageAlt: '高原行前咨询与徒步意象',
     action: '预约咨询 ¥29.9 →',
     onClickMessage: 'v1 · 已记录预约意向。请添加廓拉微信完成排期：kora-pilgrim',
@@ -3292,7 +3292,7 @@ const SECONDARY_OFFERINGS = [
     price: '9.9',
     limit: '壁纸包',
     story: '星月夜、神山、经幡。4K 壁纸包，12 张手机 / 桌面影像。',
-    image: '/images/kora/hero-peak_副本.jpg',
+    image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/hero-peak_副本.jpg',
     imageAlt: '冈仁波齐雪峰影像示例',
     action: '进入影像库 →',
     onClickMessage: 'v1 · 影像商城开发中。',
@@ -3616,11 +3616,11 @@ function SagaDawaCountdown({ compact = false }: { compact?: boolean }) {
 const BARDO_ACCENTS = ['#C9A14A', '#A8281D', '#4A8B8E', '#D97A3C', '#F4ECDB'];
 
 const BARDO_PHOTOS = [
-  '/images/kora/bardo-key-door.png',
-  '/images/kora/bardo-stone-gap.png',
-  '/images/kora/bardo-life-lake.png',
-  '/images/kora/bardo-stone-houses.png',
-  '/images/kora/bardo-cave.png',
+  'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/bardo-key-door.jpg',
+  'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/bardo-stone-gap.jpg',
+  'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/bardo-life-lake.jpg',
+  'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/bardo-stone-houses.jpg',
+  'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/bardo-cave.jpg',
 ];
 
 const BARDO_NODES = [
@@ -3801,7 +3801,7 @@ function BardoChapter() {
           </p>
           <div className="relative">
             <img
-              src="/images/kora/IMG_2913.JPG"
+              src="https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/IMG_2913.JPG"
               alt="高原途中拍摄的廓拉影像"
               className="block aspect-[16/9] w-full object-cover opacity-78"
               loading="lazy"
