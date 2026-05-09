@@ -1,0 +1,22 @@
+<svg width="1200" height="760" viewBox="0 0 1200 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="filmSky" x1="600" y1="0" x2="600" y2="760" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E0A08"/>
+      <stop offset="0.58" stop-color="#1E3A6B"/>
+      <stop offset="1" stop-color="#060504"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(276 612) scale(330 86)">
+      <stop stop-color="#D97A3C" stop-opacity="0.82"/>
+      <stop offset="1" stop-color="#D97A3C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="760" fill="url(#filmSky)"/>
+  <circle cx="924" cy="142" r="54" fill="#C9A14A"/>
+  <path d="M0 480L124 378L236 438L376 288L520 465L650 364L806 516L956 250L1200 512V760H0V480Z" fill="#070707"/>
+  <path d="M0 578L160 482L306 548L438 412L588 560L718 476L864 602L1030 420L1200 570V760H0V578Z" fill="#160908"/>
+  <rect width="1200" height="760" fill="url(#lamp)"/>
+  <path d="M130 90V670M1070 90V670" stroke="#F4ECDB" stroke-opacity="0.22" stroke-width="22"/>
+  <path d="M86 122H130M86 198H130M86 274H130M86 350H130M86 426H130M86 502H130M86 578H130M1070 122H1114M1070 198H1114M1070 274H1114M1070 350H1114M1070 426H1114M1070 502H1114M1070 578H1114" stroke="#0E0A08" stroke-width="28" stroke-linecap="round"/>
+  <path d="M230 622C338 578 458 572 580 604" stroke="#F4ECDB" stroke-opacity="0.28" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="210" cy="622" r="10" fill="#F4ECDB" opacity="0.5"/>
+</svg>

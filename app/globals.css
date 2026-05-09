@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* 藏式色彩系统 */
+  --color-kora-black: #0e0a08;
+  --color-kora-dark: #1a120e;
+  --color-kora-red: #A8281D;
+  --color-kora-red-dark: #6D1612;
+  --color-kora-gold: #C9A14A;
+  --color-kora-blue: #1E3A6B;
+  --color-kora-turquoise: #4A8B8E;
+  --color-kora-yellow: #D97A3C;
+  --color-kora-cream: #F4ECDB;
+
+  /* 字体 */
+  --font-family-serif: 'Noto Serif SC', serif;
+  --font-family-sans: 'Noto Sans SC', sans-serif;
+  --font-family-display: 'Cormorant Garamond', serif;
+
+  /* 动画 */
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-prayer-flag: prayer-flag 4s ease-in-out infinite;
+  --animate-fade-in: fade-in 1s ease-out;
+  --animate-slide-up: slide-up 1s ease-out;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes prayer-flag {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(100px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+body {
+  background-color: var(--color-kora-black);
+  color: var(--color-kora-cream);
+  font-family: var(--font-family-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-serif);
+}
+
+.text-shadow-glow {
+  text-shadow: 0 0 20px rgba(201, 161, 74, 0.5);
+}
+
+.bg-gradient-kora {
+  background: linear-gradient(180deg, #0e0a08 0%, #1a120e 50%, #0e0a08 100%);
+}
+
+.ornament-border {
+  border-image: repeating-linear-gradient(
+    90deg,
+    #C9A14A 0px,
+    #C9A14A 10px,
+    transparent 10px,
+    transparent 20px
+  ) 1;
+}
+
+/* 藏式装饰元素 */
+.tibetan-ornament::before,
+.tibetan-ornament::after {
+  content: '◈';
+  color: #C9A14A;
+  font-size: 0.8em;
+  margin: 0 0.5em;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0a08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6D1612;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8281D;
+}
+
+
+/* 藏式装饰元素 */
+.tibetan-ornament::before,
+.tibetan-ornament::after {
+  content: '◈';
+  color: #C9A14A;
+  font-size: 0.8em;
+  margin: 0 0.5em;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0a08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6D1612;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A8281D;
+}

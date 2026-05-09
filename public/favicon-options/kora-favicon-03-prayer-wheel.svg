@@ -1,0 +1,9 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KORA prayer wheel favicon">
+  <rect width="64" height="64" rx="14" fill="#F4ECDB"/>
+  <circle cx="32" cy="31" r="23" fill="#A8281D"/>
+  <circle cx="32" cy="31" r="16" fill="none" stroke="#E8C66A" stroke-width="4"/>
+  <path d="M32 15V47" stroke="#E8C66A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M20 31H44" stroke="#E8C66A" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="32" cy="31" r="5" fill="#F4ECDB"/>
+  <path d="M47 16C52 21 54 26 54 32" fill="none" stroke="#1A120E" stroke-width="4" stroke-linecap="round"/>
+</svg>

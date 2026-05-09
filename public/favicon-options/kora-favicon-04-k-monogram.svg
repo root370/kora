@@ -1,0 +1,6 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KORA K monogram favicon">
+  <rect width="64" height="64" rx="14" fill="#1A120E"/>
+  <path d="M18 15V49" stroke="#C9A14A" stroke-width="8" stroke-linecap="round"/>
+  <path d="M44 16L25 32L46 49" fill="none" stroke="#F4ECDB" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 13C53 17 55 21 55 26" fill="none" stroke="#A8281D" stroke-width="4" stroke-linecap="round"/>
+</svg>

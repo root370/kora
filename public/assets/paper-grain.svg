@@ -1,0 +1,12 @@
+<svg width="220" height="220" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="noise" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.94 0 0 0 0 0.86 0 0 0 0 0.68 0 0 0 .18 0"/>
+    </filter>
+  </defs>
+  <rect width="220" height="220" fill="#F4ECDB"/>
+  <rect width="220" height="220" filter="url(#noise)" opacity="0.45"/>
+  <path d="M-20 26C44 14 101 22 160 8C188 1 215 0 240 4" stroke="#A8281D" stroke-opacity="0.08" stroke-width="2"/>
+  <path d="M-14 188C36 179 82 191 132 180C169 171 199 166 234 170" stroke="#1E3A6B" stroke-opacity="0.08" stroke-width="2"/>
+</svg>
