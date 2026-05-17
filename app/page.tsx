@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { KORA_TONES, type KoraToneKey } from '@/lib/kora-palette';
 import { YungdrungMark, SymbolMark } from '@/components/SymbolMarks';
 import KoraPhoto from '@/components/KoraPhoto';
+import WalletPayment from '@/components/WalletPayment';
 
 const COPYRIGHT_YEAR = 2026;
 const XHS_QR_IMAGE = 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/c0e32d478b49d2738aada117d4fd7588.jpg';
@@ -3272,6 +3273,7 @@ const SECONDARY_OFFERINGS = [
     imageAlt: '廓拉手册与行前资料意象',
     action: '解锁手册 ¥29.9 →',
     onClickMessage: 'v1 · 支付通道开发中。可联系廓拉微信预订。',
+    pay: { amountCNY: 29.9, description: '通过 OKX 钱包支付 USDT 后，立即解锁完整版廓拉手册下载链接。' },
   },
   {
     id: 'consultation',
@@ -3284,6 +3286,7 @@ const SECONDARY_OFFERINGS = [
     imageAlt: '高原行前咨询与徒步意象',
     action: '预约咨询 ¥29.9 →',
     onClickMessage: 'v1 · 已记录预约意向。请添加廓拉微信完成排期：kora-pilgrim',
+    pay: { amountCNY: 29.9, description: '支付完成后，廓拉团队将在 24 小时内通过邮件与你确认 30 分钟视频咨询时间。' },
   },
   {
     id: 'image-store',
@@ -3294,8 +3297,9 @@ const SECONDARY_OFFERINGS = [
     story: '星月夜、神山、经幡。4K 壁纸包，12 张手机 / 桌面影像。',
     image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/hero-peak_副本.jpg',
     imageAlt: '冈仁波齐雪峰影像示例',
-    action: '进入影像库 →',
+    action: '进入影像库 ¥9.9 →',
     onClickMessage: 'v1 · 影像商城开发中。',
+    pay: { amountCNY: 9.9, description: '12 张 4K 藏区影像（神山 · 经幡 · 星月夜）。支付后立即解锁压缩包下载链接。' },
   },
 ];
 
@@ -3369,6 +3373,11 @@ function Artifacts() {
 
 function OfferingCard({ item, index }: { item: typeof ALL_OFFERING_CARDS[number]; index: number }) {
   const href = 'href' in item && typeof item.href === 'string' ? item.href : undefined;
+  const pay =
+    'pay' in item && item.pay && typeof item.pay === 'object'
+      ? (item.pay as { amountCNY: number; description?: string })
+      : undefined;
+  const [payOpen, setPayOpen] = useState(false);
 
   return (
     <motion.article
@@ -3390,6 +3399,11 @@ function OfferingCard({ item, index }: { item: typeof ALL_OFFERING_CARDS[number]
         <span className="absolute right-4 top-4 rounded-full border border-[#160908]/10 bg-[#fffaf0]/75 px-3 py-1 text-xs text-[#160908]/56 backdrop-blur-sm">
           {item.limit}
         </span>
+        {pay ? (
+          <span className="absolute left-4 top-4 rounded-full border border-kora-gold/40 bg-kora-black/75 px-3 py-1 text-[10px] tracking-[0.2em] text-kora-gold backdrop-blur-sm">
+            OKX · USDT
+          </span>
+        ) : null}
       </div>
 
       <p className="font-display text-xs italic tracking-[0.2em] text-[#160908]/42">{item.nameEn}</p>
@@ -3411,6 +3425,22 @@ function OfferingCard({ item, index }: { item: typeof ALL_OFFERING_CARDS[number]
         >
           {item.action.replace(' →', '')} <span aria-hidden="true">↗</span>
         </a>
+      ) : pay ? (
+        <>
+          <button
+            onClick={() => setPayOpen(true)}
+            className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-md bg-kora-gold px-4 py-3 text-sm font-semibold text-[#160908] transition hover:bg-kora-yellow"
+          >
+            {item.action.replace(' →', '')} <span aria-hidden="true">↗</span>
+          </button>
+          <WalletPayment
+            open={payOpen}
+            onClose={() => setPayOpen(false)}
+            productName={item.name}
+            priceCNY={pay.amountCNY}
+            description={pay.description}
+          />
+        </>
       ) : (
         <button
           onClick={openXhsContact}
