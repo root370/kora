@@ -718,11 +718,7 @@ function RouteGuidance({ result }: { result: KoraProfileResult }) {
       hint="打开后查看适合现在、准备后再考虑、建议先避开的路线"
       collapsedHint="点击展开，查看你的路线进入方式"
     >
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <a href="#routes" className="text-sm text-kora-gold/74 transition hover:text-kora-gold">查看全部路线库 ›</a>
-      </div>
-
-      <div className="mt-5 grid gap-3 lg:grid-cols-3">
+      <div className="grid gap-3 lg:grid-cols-3">
         {routes.map((route) => (
           <div key={route.title} className="rounded-md border border-kora-gold/12 bg-kora-cream/[0.035] p-4">
             <div className="flex items-center gap-3">
@@ -742,6 +738,12 @@ function RouteGuidance({ result }: { result: KoraProfileResult }) {
           </div>
         ))}
       </div>
+      <a
+        href="#routes"
+        className="mt-4 inline-block text-sm text-kora-gold/74 transition hover:text-kora-gold"
+      >
+        查看全部路线库 ›
+      </a>
     </CollapsibleResultSection>
   );
 }
