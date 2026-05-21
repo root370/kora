@@ -15,6 +15,17 @@ coverage/
 # misc
 .DS_Store
 *.pem
+*.zip
+kora-source*.zip
+public/images/kora_backup/
+submission-*.md
+skills-lock.json
+
+# local agent/tooling state
+.agents/
+.claude/
+.cursor/
+.cursor-plugin/
 
 # debug
 npm-debug.log*

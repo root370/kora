@@ -14,7 +14,7 @@ import Link from 'next/link';
 import { KORA_TONES, type KoraToneKey } from '@/lib/kora-palette';
 import { YungdrungMark, SymbolMark } from '@/components/SymbolMarks';
 import KoraPhoto from '@/components/KoraPhoto';
-import WalletPayment from '@/components/WalletPayment';
+import KoraPersonalityWizard from '@/components/KoraPersonalityWizard';
 
 const COPYRIGHT_YEAR = 2026;
 const XHS_QR_IMAGE = 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/c0e32d478b49d2738aada117d4fd7588.jpg';
@@ -35,10 +35,10 @@ export default function KoraPage() {
       <Act0Hero />
       <MantraRibbon />
       <SagaDawaMonthAnchor />
-      <DecisionWizard />
+      <KoraPersonalityWizard />
       <Act1Origin />
       <Act2Meaning />
-      <BardoChapter />
+      {/* <BardoChapter /> */}
       <Act3Routes />
       <Act4Experience />
       <FAQSection />
@@ -219,7 +219,7 @@ const filmPicks = [
 function TopNav() {
   const items = [
     { href: '#wizard', label: '我适合吗', accent: true },
-    { href: '#saga-dawa', label: '萨嘎达瓦' },
+    { href: '#saga-dawa', label: '圣月年历' },
     { href: '#origin', label: '为什么' },
     { href: '#routes', label: '路线' },
     { href: '#experience', label: '经历' },
@@ -366,11 +366,11 @@ function ProgressPercent({ progress }: { progress: MotionValue<number> }) {
 */
 
 function Act0Hero() {
-  const [days, setDays] = useState<number | null>(null);
+  const [sagaStatus, setSagaStatus] = useState('—');
 
   useEffect(() => {
-    const target = new Date('2026-05-17T00:00:00+08:00').getTime();
-    setDays(Math.max(0, Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24))));
+    const focusedMonth = getCurrentSacredMonth(new Date());
+    setSagaStatus(getSacredMonthStatusLabel(focusedMonth, new Date()));
   }, []);
 
   return (
@@ -456,11 +456,11 @@ function Act0Hero() {
             href="#saga-dawa"
             className="group mt-10 inline-flex items-center gap-3 rounded-full border border-kora-gold/35 bg-kora-black/55 px-5 py-2.5 text-[11px] tracking-[0.24em] text-kora-cream/72 backdrop-blur-sm transition hover:border-kora-gold hover:text-kora-gold md:px-7 md:py-3 md:text-sm lg:text-base"
           >
-            <span className="text-kora-gold/85">萨嘎达瓦月</span>
+            <span className="text-kora-gold/85">年度圣月节点</span>
             <span aria-hidden className="h-3 w-px bg-kora-gold/30" />
-            <span className="tabular-nums text-kora-gold">还有 {days ?? '—'} 天</span>
+            <span className="tabular-nums text-kora-gold">{sagaStatus}</span>
             <span aria-hidden className="h-3 w-px bg-kora-gold/30" />
-            <span className="text-kora-cream/55 group-hover:text-kora-gold">查看节日窗口 →</span>
+            <span className="text-kora-cream/55 group-hover:text-kora-gold">查看当前详情 →</span>
           </a>
         </motion.div>
       </div>
@@ -841,173 +841,467 @@ function FourFaithPanel() {
 }
 
 
-const SAGA_DAWA_RITUALS = [
+type SacredMonthId = 'chotrul' | 'saga-dawa' | 'choekhor' | 'lhabab';
+
+type SacredMonth = {
+  id: SacredMonthId;
+  sequence: string;
+  shortName: string;
+  title: string;
+  subtitle: string;
+  quote: string;
+  year: string;
+  window: string;
+  tibetanMonth: string;
+  start: string;
+  end: string;
+  image: string;
+  imageAlt: string;
+  overview: string;
+  activities: { title: string; body: string }[];
+  milestones: { date: string; name: string; note: string; peak?: boolean }[];
+  peakLabel: string;
+};
+
+const SACRED_MONTHS: SacredMonth[] = [
   {
-    title: '转经',
-    body: '沿寺院、八廓街与神山顺时针而行，让身体进入同一个节奏。',
+    id: 'chotrul',
+    sequence: '01',
+    shortName: '神变月',
+    title: '神变月，万象更新的初岁转山',
+    subtitle: '在信仰的起点，以第一圈廓拉唤醒神山与古老神话',
+    quote:
+      '神变月不仅是新年的伊始，更是神迹显现的殊胜之月。此刻的转山，不仅仅是身体的跋涉，更是一场穿梭于神话、庙宇建筑与古老仪轨之间的修行。在初春的微寒中，信徒用坚定的脚步环绕圣地，在建筑的阴影与光芒间，种下新一年的善因。',
+    year: '2026',
+    window: '2.18–3.18',
+    tibetanMonth: '藏历正月',
+    start: '2026-02-18T00:00:00+08:00',
+    end: '2026-03-18T23:59:59+08:00',
+    image: '/images/kora/origin-dharma-wheel.jpg',
+    imageAlt: '寺院中僧人围绕转经筒顺时针而行',
+    overview: '新年、祈愿、建筑朝拜',
+    activities: [
+      { title: '新年首圈廓拉', body: '在凛冽的清晨，身着盛装，沿着大昭寺的八廓街或布达拉宫的孜廓，完成新年的第一圈转山。' },
+      { title: '朝拜核心建筑群', body: '深入寺院内部（囊廓），感受藏地建筑在空间布局上对佛教宇宙观的具象化表达，完成对神圣空间的丈量。' },
+      { title: '供奉与祈愿仪轨', body: '参与规模宏大的祈愿大法会（默朗木），在古老的诵经声与酥油灯海中，体验跨越千年的传统仪轨。' },
+      { title: '煨桑与换经幡', body: '在转山途中的垭口或寺院顶端，点燃桑烟，挂上簇新的五彩经幡，让风将祈愿传向远方。' },
+    ],
+    milestones: [
+      { date: '2.18', name: '正月初一，洛萨新年', note: '神变月启幕，信徒以最虔诚的姿态，踏上新年的首圈转山之路。' },
+      { date: '2.20', name: '正月初三，祈愿大法会', note: '拉萨核心寺庙建筑群内的法会正式开启，转经道上的脚步声与诵经声交织。' },
+      { date: '3.4', name: '正月十五，神变节', note: '酥油花灯节。夜间的巨型酥油花雕塑在灯火中宛如神话降临，围绕寺庙外围的转山人流在今夜达到年度顶峰。', peak: true },
+      { date: '3.18', name: '正月三十，圆满回向', note: '神变月结束，信徒将这一个月转山与朝拜的功德，回向给世间万物。' },
+    ],
+    peakLabel: '神变节 = 初岁圣月之峰',
   },
   {
-    title: '布施',
-    body: '备零钱、食物或用品，向路上的陌生人递出一份无条件的善意。',
+    id: 'saga-dawa',
+    sequence: '02',
+    shortName: '萨嘎达瓦月',
+    title: '萨嘎达瓦月，转山最重要的时间窗口',
+    subtitle: '一场十万倍加持的廓拉（སྐོར་བ་）',
+    quote:
+      '转山本身是一种极具苦行色彩的身体实践与精神净化。信徒相信，围绕神山（如神山之王冈仁波齐）进行“廓拉”，可以洗清一生的罪孽。当这种强大的空间修行，遇上萨嘎达瓦月这一特殊的时间节点，转山所积累的福报和消除的业障便达到了全年的顶峰。',
+    year: '2026',
+    window: '5.17–6.15',
+    tibetanMonth: '藏历四月',
+    start: '2026-05-17T00:00:00+08:00',
+    end: '2026-06-15T23:59:59+08:00',
+    image: '/images/kora/saga-dawa-month.jpg',
+    imageAlt: '萨嘎达瓦月期间，寺院中转经、供灯、布施与坛城沙画交织的仪式场景',
+    overview: '转经、供灯、布施、坛城',
+    activities: [
+      { title: '转经', body: '沿寺院、八廓街与神山顺时针而行，让身体进入同一个节奏。' },
+      { title: '布施', body: '备零钱、食物或用品，向路上的陌生人递出一份无条件的善意。' },
+      { title: '供灯', body: '点起酥油灯，把愿望交给光，也提醒自己慢下来。' },
+      { title: '坛城沙画', body: '细沙绘成宇宙，又在仪式后归于空性。' },
+    ],
+    milestones: [
+      { date: '5.17', name: '圣月启幕', note: '藏历四月初一，沿转经道慢行，经筒声把一个月的序幕打开。' },
+      { date: '5.24', name: '佛诞日', note: '藏历四月初八，转经、供灯、布施与放生会更为密集。' },
+      { date: '5.25–27', name: '金刚舞与展佛', note: '楚布寺等寺院举行大型仪式，鼓声、法衣与唐卡构成节日高峰。' },
+      { date: '5.31', name: '萨嘎达瓦节', note: '藏历四月十五，纪念佛陀诞生、成道与涅槃，八廓街与寺院人流最盛。', peak: true },
+      { date: '6.15', name: '圆满回向', note: '藏历四月三十，完成最后一次转经与回向，把愿望带回日常。' },
+    ],
+    peakLabel: '萨嘎达瓦节 = 圣月之峰',
   },
   {
-    title: '供灯',
-    body: '点起酥油灯，把愿望交给光，也提醒自己慢下来。',
+    id: 'choekhor',
+    sequence: '03',
+    shortName: '转法轮月',
+    title: '转法轮月，雪线之上的盛夏廓拉',
+    subtitle: '冰雪消融的黄金转山季，用脚步丈量藏地宇宙',
+    quote:
+      '为了纪念佛陀初转法轮，转法轮月成为了高海拔自然神山最活跃的时刻。季风带来绿意，冰雪逐渐消融，神话传说中隐秘的圣地向信徒敞开。在这条串联起自然伟力与神圣仪轨的转山道上，每一步都在与浩瀚的宇宙同频共振。',
+    year: '2026',
+    window: '7.15–8.13',
+    tibetanMonth: '藏历六月',
+    start: '2026-07-15T00:00:00+08:00',
+    end: '2026-08-13T23:59:59+08:00',
+    image: '/images/kora/hero-peak.jpg',
+    imageAlt: '一名朝圣者站在雪脊边缘，远处是巨大的金字塔形雪峰',
+    overview: '雪线、神山、夏日仪轨',
+    activities: [
+      { title: '高海拔林廓转山', body: '踏上冈仁波齐、阿尼玛卿等神山的外线（林廓），穿越海拔5000米以上的垭口，体验极限环境下的身心洗礼。' },
+      { title: '朝圣神话遗迹', body: '在转山途中，探访传说中格萨尔王留下的马蹄印、米拉日巴尊者的修行洞等隐秘的神话与信仰遗迹。' },
+      { title: '煨桑与献供仪轨', body: '在转山道的制高点或圣湖畔，进行庄重的煨桑仪式，向山神与护法献上最纯粹的供养。' },
+      { title: '夏日林卡与展佛', body: '在转山之余，于神山周边搭帐篷游林卡，或在山谷巨大的展佛台上瞻仰数十米高的巨幅唐卡，感受仪轨的盛大。' },
+    ],
+    milestones: [
+      { date: '7.15', name: '六月初一，盛夏启幕', note: '冰雪退却，高海拔神山的黄金转山季全面开启，朝圣者开始大规模向山脚汇聚。' },
+      { date: '7.18', name: '六月初四，转法轮节', note: '纪念佛陀在鹿野苑初次宣讲四圣谛。这一天在神山转经的功德成倍增长，是夏季转山道上最神圣的日子。', peak: true },
+      { date: '7.29', name: '六月十五，满月高潮', note: '在月圆之夜，转山道上的信徒数量达到巅峰，白色的月光照亮连绵的雪峰与朝圣者彻夜不息的脚步。' },
+      { date: '8.13', name: '六月三十，圆满回向', note: '转法轮月落下帷幕，完成洗礼的转山者带着信仰的回向陆续返程。' },
+    ],
+    peakLabel: '转法轮节 = 盛夏圣月之峰',
   },
   {
-    title: '坛城沙画',
-    body: '细沙绘成宇宙，又在仪式后归于空性。',
+    id: 'lhabab',
+    sequence: '04',
+    shortName: '天降月',
+    title: '天降月，大雪封山前的最后朝圣',
+    subtitle: '诸佛重返人间之际，完成年度轮回的终极转山',
+    quote:
+      '相传佛陀于此月重返人间，为大地带来无上的加持。随着秋风渐起，这也是大雪封锁高海拔山口前，信众完成本年度外线转山夙愿的最后时间窗口。这不仅是一场与凛冬赛跑的修行，更是对神山、对一年来信仰历程的庄严致敬。',
+    year: '2026',
+    window: '10.13–11.11',
+    tibetanMonth: '藏历九月',
+    start: '2026-10-13T00:00:00+08:00',
+    end: '2026-11-11T23:59:59+08:00',
+    image: '/images/kora/alpenglow-peaks.jpg',
+    imageAlt: '暮光中被染成金色的连绵雪山',
+    overview: '封山前、燃灯、谢山',
+    activities: [
+      { title: '封山前的冲刺转山', body: '赶在卓玛拉等高海拔山口被大雪完全覆盖前，克服严寒，完成本年度的最后一次艰难转山。' },
+      { title: '寺庙建筑的年度维护', body: '参与布达拉宫等各地寺院的秋季粉刷。信众自发携带红土、白灰和冰糖，在劳动中完成极具仪式感的建筑朝拜。' },
+      { title: '燃灯迎佛仪轨', body: '在天降节当天，于转山途中的寺院或民居屋顶、窗台，点亮无数酥油灯，以光明指引佛陀降临，照亮整个夜空。' },
+      { title: '谢山与布施', body: '在完成最后一次转山后，向神山虔诚致谢，并将秋季丰收的果实布施给沿途的苦修者与寺院。' },
+    ],
+    milestones: [
+      { date: '10.13', name: '九月初一，秋末启幕', note: '天气转冷，各地寺庙建筑进入年度粉刷季，转山者开始抓紧最后的大规模入山窗口。' },
+      { date: '10.27', name: '九月十五，满月夜', note: '封山前最后一波转山高峰，许多信众选择在满月之夜跨越危险的垭口，在雪线上留下年度最后的足迹。' },
+      { date: '11.3', name: '九月二十二，天降节', note: '神仙下凡节。夜晚千灯万盏，庙宇建筑在酥油灯火中展现出极致的神圣感，也是转山沿途最温暖、最具神话色彩的一夜。', peak: true },
+      { date: '11.11', name: '九月三十，圆满回向', note: '天降月结束，高海拔转山路线陆续进入大雪封山期，全年的外线转山活动圆满收束，等待来年春天的复苏。' },
+    ],
+    peakLabel: '天降节 = 年度外线收束之峰',
   },
 ];
 
-const SAGA_DAWA_DATES = [
-  { date: '5.17', name: '圣月启幕', note: '藏历四月初一，沿转经道慢行，经筒声把一个月的序幕打开。' },
-  { date: '5.24', name: '佛诞日', note: '藏历四月初八，转经、供灯、布施与放生会更为密集。' },
-  { date: '5.25–27', name: '金刚舞与展佛', note: '楚布寺等寺院举行大型仪式，鼓声、法衣与唐卡构成节日高峰。' },
-  { date: '5.31', name: '萨嘎达瓦节', note: '藏历四月十五，纪念佛陀诞生、成道与涅槃，八廓街与寺院人流最盛。', peak: true },
-  { date: '6.15', name: '圆满回向', note: '藏历四月三十，完成最后一次转经与回向，把愿望带回日常。' },
-];
+function getSacredMonthRange(month: SacredMonth) {
+  return {
+    start: new Date(month.start).getTime(),
+    end: new Date(month.end).getTime(),
+  };
+}
+
+function getCurrentSacredMonth(now: Date) {
+  const nowTime = now.getTime();
+  const active = SACRED_MONTHS.find((month) => {
+    const { start, end } = getSacredMonthRange(month);
+    return nowTime >= start && nowTime <= end;
+  });
+  if (active) return active;
+
+  return SACRED_MONTHS.find((month) => nowTime < getSacredMonthRange(month).start) ?? SACRED_MONTHS[SACRED_MONTHS.length - 1];
+}
+
+function getSacredMonthStatusLabel(month: SacredMonth, now: Date) {
+  const nowTime = now.getTime();
+  const { start, end } = getSacredMonthRange(month);
+  const dayMs = 1000 * 60 * 60 * 24;
+
+  if (nowTime < start) {
+    return `${month.shortName} · 还有 ${Math.ceil((start - nowTime) / dayMs)} 天`;
+  }
+
+  if (nowTime <= end) {
+    return `${month.shortName}进行中 · 剩 ${Math.ceil((end - nowTime) / dayMs)} 天`;
+  }
+
+  return `${month.shortName}已圆满`;
+}
+
+const SACRED_MONTH_WISHLIST_KEY = 'kora-sacred-month-wishlist';
+
+function buildGoogleCalendarUrl(month: SacredMonth) {
+  const peak = month.milestones.find((item) => item.peak) ?? month.milestones[0];
+  const [m, d] = peak.date.split('–')[0].split('.').map((part) => parseInt(part, 10));
+  const startDate = new Date(Date.UTC(Number(month.year), (m || 1) - 1, d || 1));
+  const endDate = new Date(startDate.getTime() + 24 * 60 * 60 * 1000);
+  const stamp = (date: Date) =>
+    `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, '0')}${String(date.getUTCDate()).padStart(2, '0')}`;
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: `${peak.name} · ${month.shortName}转山高峰`,
+    dates: `${stamp(startDate)}/${stamp(endDate)}`,
+    details: `${peak.note}\n\n圣月窗口：${month.window}（${month.tibetanMonth}）\n${month.peakLabel}`,
+    location: '藏地 · 神山转山道',
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
 
 function SagaDawaMonthAnchor() {
-  const [days, setDays] = useState<number | null>(null);
+  const [expandedId, setExpandedId] = useState<SacredMonthId | null>(null);
+  const [currentId, setCurrentId] = useState<SacredMonthId | null>(null);
+  const [statusLabel, setStatusLabel] = useState('正在定位当下节点');
+  const [wishlist, setWishlist] = useState<SacredMonthId[]>([]);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    const target = new Date('2026-05-17T00:00:00+08:00').getTime();
-    setDays(Math.max(0, Math.ceil((target - Date.now()) / (1000 * 60 * 60 * 24))));
+    const now = new Date();
+    const current = getCurrentSacredMonth(now);
+    setCurrentId(current.id);
+    setStatusLabel(getSacredMonthStatusLabel(current, now));
+    try {
+      const raw = window.localStorage.getItem(SACRED_MONTH_WISHLIST_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) setWishlist(parsed);
+      }
+    } catch {
+      /* localStorage 不可用时静默降级 */
+    }
   }, []);
+
+  const toggleExpand = (id: SacredMonthId) => {
+    setExpandedId((prev) => (prev === id ? null : id));
+  };
+
+  const toggleWishlist = (month: SacredMonth) => {
+    const isAdding = !wishlist.includes(month.id);
+    setWishlist((prev) => {
+      const next = isAdding ? [...prev, month.id] : prev.filter((id) => id !== month.id);
+      try {
+        window.localStorage.setItem(SACRED_MONTH_WISHLIST_KEY, JSON.stringify(next));
+      } catch {
+        /* 忽略写入失败 */
+      }
+      return next;
+    });
+    if (isAdding) {
+      window.open(buildGoogleCalendarUrl(month), '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const selected = expandedId ? SACRED_MONTHS.find((month) => month.id === expandedId) ?? null : null;
 
   return (
     <section id="saga-dawa" className="relative scroll-mt-24 overflow-hidden border-y border-kora-gold/12 bg-gradient-to-b from-kora-black via-kora-dark to-kora-black px-6 py-28 md:py-36">
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(201,161,74,0.04)_1px,transparent_1px),linear-gradient(180deg,rgba(244,236,219,0.025)_1px,transparent_1px)] bg-[size:92px_92px]" />
-      <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
-        <motion.figure
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.75 }}
-          className="relative min-h-[420px] overflow-hidden rounded-lg border border-kora-gold/20 bg-kora-black shadow-[0_30px_90px_rgba(0,0,0,0.32)]"
-        >
-          <img
-            src="https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/saga-dawa-month.jpg"
-            alt="萨嘎达瓦月期间，寺院中转经、供灯、布施与坛城沙画交织的仪式场景"
-            className="absolute inset-0 h-full w-full object-cover"
-            loading="lazy"
-            decoding="async"
-          />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,10,8,0.1)_0%,rgba(14,10,8,0.22)_42%,rgba(14,10,8,0.86)_100%)]" />
-          <figcaption className="absolute inset-x-0 bottom-0 p-6">
-            <p className="text-[10px] tracking-[0.34em] text-kora-gold/85">ས་ག་ཟླ་བ།</p>
-            <h2 className="mt-2 font-serif text-3xl text-kora-cream md:text-4xl">萨嘎达瓦月</h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-kora-cream/72">
-              它不是单一节日，而是一整段让人慢下来、回到内心的时间。
-            </p>
-          </figcaption>
-        </motion.figure>
 
-        <div>
-          <p className="text-xs tracking-[0.34em] text-kora-gold/82">རྟེན་ས་ · 藏历四月</p>
-          <h3 className="mt-3 font-serif leading-tight text-kora-gold">
-            <span className="block text-5xl md:text-7xl">萨嘎达瓦月，转山最重要的时间窗口</span>
-            <span className="mt-3 block font-display text-base tracking-[0.16em] text-kora-gold/72 md:text-xl">
-              一场十万倍加持的廓拉（སྐོར་བ་）
-            </span>
-          </h3>
-          <p className="mt-6 text-base leading-loose text-kora-cream/72">
-            转山本身是一种极具苦行色彩的身体实践与精神净化。信徒相信，围绕神山（如神山之王冈仁波齐）进行“廓拉”，可以洗清一生的罪孽。当这种强大的空间修行，遇上萨嘎达瓦月这一特殊的时间节点，转山所积累的福报和消除的业障便达到了全年的顶峰。
-          </p>
-
-          <div className="mt-6 rounded-full border border-kora-gold/30 bg-kora-gold/8 px-5 py-4 text-center md:text-left">
-            <span className="text-[10px] tracking-[0.28em] text-kora-gold/85">ཉིན་གྲངས་ · 倒计时</span>
-            <p className="mt-2 font-serif text-2xl text-kora-cream">
-              距离 2026 萨嘎达瓦月开启还有 <span className="text-kora-gold tabular-nums">{days ?? '—'}</span> 天
+      <div className="relative mx-auto max-w-6xl">
+        <div className="flex flex-wrap items-end justify-between gap-5">
+          <div className="max-w-3xl">
+            <p className="text-xs tracking-[0.34em] text-kora-gold/82">ལོ་གཅིག་ · 一年四个圣月节点</p>
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-kora-gold md:text-5xl">在藏地的时间坐标中，四大圣月构成了完整的转山周期。</h2>
+            <p className="mt-5 text-base leading-loose text-kora-cream/70">
+              神变、萨嘎达瓦、转法轮与天降，精准刻画出一条从初岁发心到凛冬回向的年度朝圣轨迹。
             </p>
           </div>
+          <div className="rounded-full border border-kora-gold/30 bg-kora-gold/8 px-5 py-4 text-left">
+            <span className="text-[10px] tracking-[0.28em] text-kora-gold/85">ད་ལྟ་ · 当前定位</span>
+            <p className="mt-2 font-serif text-xl text-kora-cream">{statusLabel}</p>
+          </div>
+        </div>
 
-          <div className="mt-7 grid grid-cols-3 gap-2">
-            {[
-              ['2026', '年份'],
-              ['5.17–6.15', '公历窗口'],
-              ['藏历四月', '圣月'],
-            ].map(([value, label]) => (
-              <div key={value} className="border-y border-kora-gold/24 py-3 text-center">
-                <strong className="block font-serif text-xl text-kora-cream md:text-2xl">{value}</strong>
-                <span className="mt-1 block text-[10px] tracking-[0.24em] text-kora-cream/62">{label}</span>
+        <p className="mt-8 text-xs tracking-[0.16em] text-kora-cream/45">点击任一圣月展开详情 · 「加入愿望清单」会同时把当月高峰日加进你的日历</p>
+
+        <div className="mt-4 grid gap-3 md:grid-cols-4">
+          {SACRED_MONTHS.map((month) => {
+            const active = month.id === expandedId;
+            const saved = wishlist.includes(month.id);
+            const isCurrent = month.id === currentId;
+            return (
+              <div
+                key={month.id}
+                className={`group flex h-full flex-col rounded-lg border p-4 transition ${
+                  active
+                    ? 'border-kora-gold/65 bg-kora-gold/12 shadow-[0_18px_48px_rgba(201,161,74,0.12)]'
+                    : 'border-kora-gold/16 bg-kora-black/36 hover:border-kora-gold/45 hover:bg-kora-gold/8'
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(month.id)}
+                  aria-expanded={active}
+                  className="flex-1 text-left"
+                >
+                  <span className="flex flex-wrap items-center gap-1.5 text-[10px] tracking-[0.28em] text-kora-gold/60">
+                    {month.sequence} · {month.tibetanMonth}
+                    {isCurrent ? (
+                      <span className="rounded-full bg-kora-gold/20 px-1.5 py-0.5 tracking-[0.12em] text-kora-gold/90">当下</span>
+                    ) : null}
+                  </span>
+                  <strong className={`mt-2 block font-serif text-xl ${active ? 'text-kora-gold' : 'text-kora-cream'}`}>{month.shortName}</strong>
+                  <span className="mt-1.5 block text-xs text-kora-cream/58">{month.window}</span>
+                  <span className="mt-3 block text-xs leading-relaxed text-kora-cream/64">{month.overview}</span>
+                </button>
+
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-kora-gold/14 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(month)}
+                    aria-pressed={saved}
+                    title={saved ? '已加入愿望清单，点击移除' : '加入愿望清单，并把高峰日加进日历'}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                      saved
+                        ? 'bg-kora-gold/20 text-kora-gold'
+                        : 'border border-kora-gold/30 text-kora-cream/74 hover:border-kora-gold/60 hover:text-kora-gold'
+                    }`}
+                  >
+                    <span aria-hidden>{saved ? '✓' : '♡'}</span>
+                    {saved ? '已加入愿望清单' : '加入愿望清单'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleExpand(month.id)}
+                    aria-expanded={active}
+                    className="shrink-0 text-xs text-kora-gold/70 transition hover:text-kora-gold"
+                  >
+                    {active ? '收起 ▲' : '详情 ▾'}
+                  </button>
+                </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.6 }}
-        className="relative mx-auto mt-14 max-w-6xl"
-      >
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      {selected ? (
+        <motion.div
+          key={selected.id}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35 }}
+          className="relative mx-auto mt-14 max-w-6xl"
+        >
+        <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+          <figure className="relative min-h-[420px] overflow-hidden rounded-lg border border-kora-gold/20 bg-kora-black shadow-[0_30px_90px_rgba(0,0,0,0.32)]">
+            <img
+              src={selected.image}
+              alt={selected.imageAlt}
+              className="absolute inset-0 h-full w-full object-cover"
+              loading="lazy"
+              decoding="async"
+            />
+            <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(14,10,8,0.08)_0%,rgba(14,10,8,0.28)_42%,rgba(14,10,8,0.9)_100%)]" />
+            <figcaption className="absolute inset-x-0 bottom-0 p-6">
+              <p className="text-[10px] tracking-[0.34em] text-kora-gold/85">{selected.tibetanMonth}</p>
+              <h3 className="mt-2 font-serif text-3xl text-kora-cream md:text-4xl">{selected.shortName}</h3>
+              <p className="mt-3 max-w-md text-sm leading-relaxed text-kora-cream/72">
+                {selected.overview}
+              </p>
+            </figcaption>
+          </figure>
+
           <div>
-            <p className="text-[10px] tracking-[0.32em] text-kora-gold/82">ཆོ་ག་ · 四种具体做法</p>
-            <h3 className="mt-2 font-serif text-2xl text-kora-cream md:text-3xl">把圣月落在手和脚上（主要活动）</h3>
+            <p className="text-xs tracking-[0.34em] text-kora-gold/82">རྟེན་ས་ · {selected.tibetanMonth}</p>
+            <h3 className="mt-3 font-serif leading-tight text-kora-gold">
+              <span className="block text-5xl md:text-7xl">{selected.title}</span>
+              <span className="mt-3 block font-display text-base tracking-[0.16em] text-kora-gold/72 md:text-xl">
+                {selected.subtitle}
+              </span>
+            </h3>
+            <p className="mt-6 text-base leading-loose text-kora-cream/72">{selected.quote}</p>
+
+            <div className="mt-7 grid grid-cols-3 gap-2">
+              {[
+                [selected.year, '年份'],
+                [selected.window, '公历窗口'],
+                [selected.tibetanMonth, '圣月'],
+              ].map(([value, label]) => (
+                <div key={value} className="border-y border-kora-gold/24 py-3 text-center">
+                  <strong className="block font-serif text-xl text-kora-cream md:text-2xl">{value}</strong>
+                  <span className="mt-1 block text-[10px] tracking-[0.24em] text-kora-cream/62">{label}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {SAGA_DAWA_RITUALS.map((item, index) => (
-            <article key={item.title} className="rounded-lg border border-kora-gold/18 bg-kora-black/34 p-5">
-              <span className="text-[10px] tracking-[0.28em] text-kora-gold/55">0{index + 1}</span>
-              <h4 className="mt-3 font-serif text-2xl text-kora-gold">{item.title}</h4>
-              <p className="mt-4 text-sm leading-relaxed text-kora-cream/68">{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.6 }}
-        className="relative mx-auto mt-16 max-w-6xl"
-      >
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-[10px] tracking-[0.32em] text-kora-gold/82">དུས་ཐིག་ · 五个关键节点</p>
-            <h3 className="mt-2 font-serif text-2xl text-kora-cream md:text-3xl">藏历四月，从启幕到回向（重要节点）</h3>
+        <div className="mt-14">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] tracking-[0.32em] text-kora-gold/82">ཆོ་ག་ · 四种具体做法</p>
+              <h3 className="mt-2 font-serif text-2xl text-kora-cream md:text-3xl">把圣月落在手和脚上（主要活动）</h3>
+            </div>
           </div>
-          <span className="text-xs tracking-[0.18em] text-kora-cream/55">★ 萨嘎达瓦节 = 圣月之峰</span>
-        </div>
-
-        <div className="relative">
-          <div aria-hidden className="pointer-events-none absolute left-0 right-0 top-[14px] hidden h-px bg-gradient-to-r from-transparent via-kora-gold/35 to-transparent md:block" />
-          <div className="grid gap-3 md:grid-cols-5">
-            {SAGA_DAWA_DATES.map((item) => (
-              <article
-                key={item.date}
-                className={`relative flex h-full flex-col overflow-hidden rounded-lg border p-5 transition ${
-                  item.peak
-                    ? 'border-kora-gold/55 bg-gradient-to-b from-kora-gold/14 to-kora-dark/60 shadow-[0_18px_40px_rgba(201,161,74,0.12)]'
-                    : 'border-kora-gold/18 bg-kora-dark/48'
-                }`}
-              >
-                <span aria-hidden className={`mb-3 inline-block h-1.5 w-1.5 rounded-full ${item.peak ? 'bg-kora-gold shadow-[0_0_12px_rgba(201,161,74,0.85)]' : 'bg-kora-gold/45'}`} />
-                <span className="text-[10px] tracking-[0.28em] text-kora-gold/82">{item.date}</span>
-                <h4 className={`mt-2 font-serif text-xl ${item.peak ? 'text-kora-gold' : 'text-kora-cream'}`}>
-                  {item.peak && <span aria-hidden className="mr-1 text-kora-gold">★</span>}
-                  {item.name}
-                </h4>
-                <p className="mt-3 text-sm leading-relaxed text-kora-cream/68">{item.note}</p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {selected.activities.map((item, index) => (
+              <article key={item.title} className="rounded-lg border border-kora-gold/18 bg-kora-black/34 p-5">
+                <span className="text-[10px] tracking-[0.28em] text-kora-gold/55">0{index + 1}</span>
+                <h4 className="mt-3 font-serif text-2xl text-kora-gold">{item.title}</h4>
+                <p className="mt-4 text-sm leading-relaxed text-kora-cream/68">{item.body}</p>
               </article>
             ))}
           </div>
         </div>
 
-        <p className="mt-10 text-center text-sm leading-loose text-kora-cream/55">
-          一整月的节奏，是为了让脚步、呼吸和心，都回到同一个圆里。
-          <span className="mt-2 block font-serif text-kora-gold/60 tracking-[0.18em]">
-            ཟླ་བ་གཅིག་གི་རྟེན་འབྲེལ་ནི། གོམ་པ་དང་དབུགས། སེམས་གསུམ་སྐོར་གཅིག་ཏུ་ལོག་པའི་ཕྱིར་རོ།
-          </span>
-        </p>
-      </motion.div>
+        <div className="mt-16">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="text-[10px] tracking-[0.32em] text-kora-gold/82">དུས་ཐིག་ · 关键节点</p>
+              <h3 className="mt-2 font-serif text-2xl text-kora-cream md:text-3xl">{selected.tibetanMonth}，从启幕到回向（重要节点）</h3>
+            </div>
+            <span className="text-xs tracking-[0.18em] text-kora-cream/55">★ {selected.peakLabel}</span>
+          </div>
+
+          <div className="relative">
+            <div aria-hidden className="pointer-events-none absolute left-0 right-0 top-[14px] hidden h-px bg-gradient-to-r from-transparent via-kora-gold/35 to-transparent md:block" />
+            <div className={`grid gap-3 ${selected.milestones.length === 5 ? 'md:grid-cols-5' : 'md:grid-cols-4'}`}>
+              {selected.milestones.map((item) => (
+                <article
+                  key={`${selected.id}-${item.date}`}
+                  className={`relative flex h-full flex-col overflow-hidden rounded-lg border p-5 transition ${
+                    item.peak
+                      ? 'border-kora-gold/55 bg-gradient-to-b from-kora-gold/14 to-kora-dark/60 shadow-[0_18px_40px_rgba(201,161,74,0.12)]'
+                      : 'border-kora-gold/18 bg-kora-dark/48'
+                  }`}
+                >
+                  <span aria-hidden className={`mb-3 inline-block h-1.5 w-1.5 rounded-full ${item.peak ? 'bg-kora-gold shadow-[0_0_12px_rgba(201,161,74,0.85)]' : 'bg-kora-gold/45'}`} />
+                  <span className="text-[10px] tracking-[0.28em] text-kora-gold/82">{item.date}</span>
+                  <h4 className={`mt-2 font-serif text-xl ${item.peak ? 'text-kora-gold' : 'text-kora-cream'}`}>
+                    {item.peak && <span aria-hidden className="mr-1 text-kora-gold">★</span>}
+                    {item.name}
+                  </h4>
+                  <p className="mt-3 text-sm leading-relaxed text-kora-cream/68">{item.note}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <p className="mt-10 text-center text-sm leading-loose text-kora-cream/55">
+            一整月的节奏，是为了让脚步、呼吸和心，都回到同一个圆里。
+            <span className="mt-2 block font-serif text-kora-gold/60 tracking-[0.18em]">
+              ཟླ་བ་གཅིག་གི་རྟེན་འབྲེལ་ནི། གོམ་པ་དང་དབུགས། སེམས་གསུམ་སྐོར་གཅིག་ཏུ་ལོག་པའི་ཕྱིར་རོ།
+            </span>
+          </p>
+        </div>
+        </motion.div>
+      ) : (
+        <motion.p
+          initial={reduce ? false : { opacity: 0.62, y: 4 }}
+          animate={reduce ? undefined : { opacity: [0.62, 0.95, 0.62], y: [4, 0, 4] }}
+          transition={reduce ? undefined : { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="relative mx-auto mt-12 inline-flex w-full max-w-6xl items-center justify-center gap-2 text-center text-sm leading-loose text-kora-cream/62"
+        >
+          <motion.span
+            aria-hidden
+            animate={reduce ? undefined : { scale: [1, 1.35, 1], opacity: [0.55, 1, 0.55] }}
+            transition={reduce ? undefined : { duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            className="h-1.5 w-1.5 rounded-full bg-kora-gold shadow-[0_0_14px_rgba(201,161,74,0.9)]"
+          />
+          <span>点击上方任一圣月，展开当月的转山详情与重要节点。</span>
+          <motion.span
+            aria-hidden
+            animate={reduce ? undefined : { y: [-2, 3, -2] }}
+            transition={reduce ? undefined : { duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="text-kora-gold/78"
+          >
+            ↑
+          </motion.span>
+        </motion.p>
+      )}
     </section>
   );
 }
@@ -3273,7 +3567,6 @@ const SECONDARY_OFFERINGS = [
     imageAlt: '廓拉手册与行前资料意象',
     action: '解锁手册 ¥29.9 →',
     onClickMessage: 'v1 · 支付通道开发中。可联系廓拉微信预订。',
-    pay: { amountCNY: 29.9, description: '通过 OKX 钱包支付 USDT 后，立即解锁完整版廓拉手册下载链接。' },
   },
   {
     id: 'consultation',
@@ -3286,7 +3579,6 @@ const SECONDARY_OFFERINGS = [
     imageAlt: '高原行前咨询与徒步意象',
     action: '预约咨询 ¥29.9 →',
     onClickMessage: 'v1 · 已记录预约意向。请添加廓拉微信完成排期：kora-pilgrim',
-    pay: { amountCNY: 29.9, description: '支付完成后，廓拉团队将在 24 小时内通过邮件与你确认 30 分钟视频咨询时间。' },
   },
   {
     id: 'image-store',
@@ -3297,9 +3589,8 @@ const SECONDARY_OFFERINGS = [
     story: '星月夜、神山、经幡。4K 壁纸包，12 张手机 / 桌面影像。',
     image: 'https://sheying-1258534340.cos.ap-shanghai.myqcloud.com/images/hero-peak_副本.jpg',
     imageAlt: '冈仁波齐雪峰影像示例',
-    action: '进入影像库 ¥9.9 →',
+    action: '进入影像库 →',
     onClickMessage: 'v1 · 影像商城开发中。',
-    pay: { amountCNY: 9.9, description: '12 张 4K 藏区影像（神山 · 经幡 · 星月夜）。支付后立即解锁压缩包下载链接。' },
   },
 ];
 
@@ -3373,11 +3664,6 @@ function Artifacts() {
 
 function OfferingCard({ item, index }: { item: typeof ALL_OFFERING_CARDS[number]; index: number }) {
   const href = 'href' in item && typeof item.href === 'string' ? item.href : undefined;
-  const pay =
-    'pay' in item && item.pay && typeof item.pay === 'object'
-      ? (item.pay as { amountCNY: number; description?: string })
-      : undefined;
-  const [payOpen, setPayOpen] = useState(false);
 
   return (
     <motion.article
@@ -3399,11 +3685,6 @@ function OfferingCard({ item, index }: { item: typeof ALL_OFFERING_CARDS[number]
         <span className="absolute right-4 top-4 rounded-full border border-[#160908]/10 bg-[#fffaf0]/75 px-3 py-1 text-xs text-[#160908]/56 backdrop-blur-sm">
           {item.limit}
         </span>
-        {pay ? (
-          <span className="absolute left-4 top-4 rounded-full border border-kora-gold/40 bg-kora-black/75 px-3 py-1 text-[10px] tracking-[0.2em] text-kora-gold backdrop-blur-sm">
-            OKX · USDT
-          </span>
-        ) : null}
       </div>
 
       <p className="font-display text-xs italic tracking-[0.2em] text-[#160908]/42">{item.nameEn}</p>
@@ -3425,22 +3706,6 @@ function OfferingCard({ item, index }: { item: typeof ALL_OFFERING_CARDS[number]
         >
           {item.action.replace(' →', '')} <span aria-hidden="true">↗</span>
         </a>
-      ) : pay ? (
-        <>
-          <button
-            onClick={() => setPayOpen(true)}
-            className="mt-auto inline-flex w-full items-center justify-center gap-2 rounded-md bg-kora-gold px-4 py-3 text-sm font-semibold text-[#160908] transition hover:bg-kora-yellow"
-          >
-            {item.action.replace(' →', '')} <span aria-hidden="true">↗</span>
-          </button>
-          <WalletPayment
-            open={payOpen}
-            onClose={() => setPayOpen(false)}
-            productName={item.name}
-            priceCNY={pay.amountCNY}
-            description={pay.description}
-          />
-        </>
       ) : (
         <button
           onClick={openXhsContact}
@@ -3478,7 +3743,7 @@ function KoraFooter() {
             <p className="text-kora-gold/60 text-xs tracking-[0.3em] mb-3">导航</p>
             <ul className="space-y-2 text-sm text-kora-cream/65">
               <li><a href="#wizard" className="hover:text-kora-gold transition">我适合转山吗</a></li>
-              <li><a href="#bardo" className="hover:text-kora-gold transition">中阴 · བར་དོ་</a></li>
+              {/* <li><a href="#bardo" className="hover:text-kora-gold transition">中阴 · བར་དོ་</a></li> */}
               <li><a href="#routes" className="hover:text-kora-gold transition">四条路线</a></li>
               <li><a href="#faq" className="hover:text-kora-gold transition">真实问答</a></li>
               <li><a href="#offerings" className="hover:text-kora-gold transition">廓拉的出口</a></li>
